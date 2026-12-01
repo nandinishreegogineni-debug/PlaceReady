@@ -1,0 +1,6 @@
+[
+  {"id": "resume_ananya", "kind": "resume", "title": "Ananya Iyer, B.Tech CSE (GenAI + ML)", "file": "resume_ananya.txt"},
+  {"id": "jd_genai", "kind": "jd", "title": "Associate AI Engineer (GenAI), Nimbus Labs", "file": "jd_genai_engineer.txt"},
+  {"id": "jd_fullstack", "kind": "jd", "title": "SDE I (Full Stack), Kirana Cloud", "file": "jd_fullstack.txt"},
+  {"id": "jd_analyst", "kind": "jd", "title": "Data Analyst (Graduate Program), Meridian Retail", "file": "jd_data_analyst.txt"}
+]

@@ -1,0 +1,38 @@
+Ananya Iyer
+Final-year B.Tech CSE student building applied GenAI and ML systems
+ananya.iyer@example.com | github.com/ananya-iyer | linkedin.com/in/ananya-iyer | Bengaluru
+
+EDUCATION
+B.Tech in Computer Science and Engineering, PES University, Bengaluru (2022 - 2026) | CGPA 8.7/10
+Class XII (CBSE), Delhi Public School | 94.2%
+
+EXPERIENCE
+Machine Learning Intern, Finlytics Analytics, Bengaluru (May 2025 - Jul 2025)
+- Built a document question-answering prototype over 4,000 policy PDFs using LangChain, OpenAI embeddings and FAISS; cut analyst lookup time by about 60%.
+- Wrote data cleaning pipelines in Python and Pandas for 1.2M transaction records and trained an XGBoost fraud classifier (PR-AUC 0.81).
+- Exposed the model through a FastAPI service and containerised it with Docker for the internal demo.
+
+PROJECTS
+AI Placement Preparation & Adaptive Interview Agent | Python, LangGraph, ChromaDB, FastAPI, React
+- Built an LLM-powered RAG system using LangGraph and ChromaDB to analyse resumes and job descriptions.
+- Generates personalised interview questions, evaluates answers with a rubric and adapts difficulty after each response.
+- Identifies skill gaps and produces a targeted preparation roadmap with curated resources.
+
+Smart Attendance using Face Recognition | Python, OpenCV, Flask, SQLite
+- Real-time face detection and recognition for classroom attendance with 96% accuracy on 120 students.
+- Flask dashboard for faculty with CSV export.
+
+Sentiment Analysis of Product Reviews | Python, scikit-learn, NLP, Transformers
+- Compared TF-IDF + logistic regression against a fine-tuned DistilBERT model on 50k reviews (F1 0.84 vs 0.91).
+
+TECHNICAL SKILLS
+Languages: Python, Java, SQL, JavaScript
+ML / AI: Machine Learning, Deep Learning, PyTorch, scikit-learn, NLP, LLMs, RAG, LangChain, LangGraph, Prompt Engineering
+Data: Pandas, NumPy, Matplotlib
+Web & Tools: FastAPI, Flask, React, Docker, Git, Linux
+Databases: MySQL, ChromaDB, FAISS
+
+ACHIEVEMENTS
+Finalist, Smart India Hackathon 2024 (software edition)
+LeetCode: 350+ problems solved, contest rating 1720
+Core member, PES Machine Learning Club; ran a 6-week GenAI workshop for 80 students

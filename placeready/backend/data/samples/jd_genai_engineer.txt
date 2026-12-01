@@ -1,0 +1,27 @@
+Job Title: Associate AI Engineer (GenAI)
+Company: Nimbus Labs
+Location: Bengaluru (Hybrid) | Experience: 0-2 years
+
+About the role
+Nimbus Labs builds AI copilots for enterprise support teams. You will help design, ship and evaluate LLM-powered features used by thousands of agents every day.
+
+Responsibilities
+- Build retrieval-augmented generation (RAG) pipelines over large document collections
+- Design agentic workflows with LangGraph and tool calling
+- Write evaluation suites for LLM features and track quality, latency and cost
+- Ship production APIs in Python with FastAPI and deploy them with Docker on AWS
+- Collaborate with product and design; communicate trade-offs clearly
+
+Requirements
+- Strong Python and solid understanding of data structures and algorithms
+- Hands-on experience with LLMs, RAG and prompt engineering
+- Experience with a vector database such as Pinecone, Weaviate or ChromaDB
+- REST API development with FastAPI or Flask
+- Working knowledge of SQL and Git
+- Good communication skills
+
+Nice to have
+- Experience with Kubernetes or CI/CD (GitHub Actions)
+- Familiarity with system design for low-latency services
+- MLOps: model monitoring, MLflow
+- Exposure to AWS

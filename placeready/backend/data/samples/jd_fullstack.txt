@@ -1,0 +1,21 @@
+Job Title: Software Development Engineer I (Full Stack)
+Company: Kirana Cloud
+Location: Pune | Freshers and up to 1 year of experience
+
+What you'll do
+- Build customer-facing features end to end with React and Node.js
+- Design REST APIs and data models in PostgreSQL and MongoDB
+- Write clean, tested TypeScript and review teammates' code
+- Improve page performance and accessibility across devices
+
+What we're looking for
+- Strong fundamentals in data structures, algorithms, OOP, DBMS and operating systems
+- JavaScript and TypeScript, React, HTML and CSS
+- Node.js / Express.js and REST API design
+- SQL and at least one NoSQL database
+- Git and comfort working in Linux
+
+Good to have
+- Docker and CI/CD with GitHub Actions
+- Basic system design knowledge (caching, load balancing)
+- Next.js or server-side rendering

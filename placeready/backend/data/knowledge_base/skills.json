@@ -1,0 +1,3216 @@
+{
+  "version": 4,
+  "skills": [
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "Programming Languages",
+      "aliases": [
+        "python",
+        "python3",
+        "py"
+      ],
+      "related": [
+        "fastapi",
+        "django_flask",
+        "data_analysis"
+      ],
+      "implied_by": [
+        "fastapi",
+        "django_flask",
+        "pytorch",
+        "data_analysis",
+        "scikit_learn"
+      ],
+      "concepts": [
+        "data model and dunder methods",
+        "generators and iterators",
+        "decorators and closures",
+        "GIL and concurrency (threading, multiprocessing, asyncio)",
+        "mutable vs immutable types",
+        "list/dict comprehensions",
+        "context managers",
+        "typing and dataclasses"
+      ],
+      "questions": [
+        {
+          "q": "What is the difference between a list and a tuple in Python, and when would you choose each?",
+          "difficulty": 1,
+          "points": [
+            "lists are mutable, tuples are immutable",
+            "tuples are hashable and can be dictionary keys",
+            "tuples are slightly faster and use less memory",
+            "use tuples for fixed records and lists for collections that change"
+          ]
+        },
+        {
+          "q": "Explain how generators work in Python and why they are useful for large data.",
+          "difficulty": 2,
+          "points": [
+            "generators use yield to produce values lazily",
+            "state is preserved between next() calls",
+            "memory efficient because items are not stored at once",
+            "useful for streaming files or pipelines"
+          ]
+        },
+        {
+          "q": "How do decorators work? Write or describe a decorator that measures a function's execution time.",
+          "difficulty": 3,
+          "points": [
+            "a decorator is a function that takes a function and returns a wrapper",
+            "closures capture the original function",
+            "functools.wraps preserves metadata",
+            "wrapper records time before and after calling the function"
+          ]
+        },
+        {
+          "q": "What is the GIL, and how would you speed up a CPU-bound versus an I/O-bound workload in Python?",
+          "difficulty": 4,
+          "points": [
+            "the global interpreter lock lets one thread execute bytecode at a time",
+            "threads or asyncio help I/O-bound work",
+            "multiprocessing bypasses the GIL for CPU-bound work",
+            "native extensions like numpy release the GIL"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "The Python Tutorial (official)",
+          "url": "https://docs.python.org/3/tutorial/",
+          "type": "docs"
+        },
+        {
+          "title": "Fluent Python by Luciano Ramalho",
+          "url": null,
+          "type": "book"
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "category": "Programming Languages",
+      "aliases": [
+        "java",
+        "core java",
+        "jvm"
+      ],
+      "related": [
+        "oop",
+        "spring_boot"
+      ],
+      "implied_by": [
+        "spring_boot"
+      ],
+      "concepts": [
+        "JVM, JRE and JDK",
+        "OOP pillars in Java",
+        "collections framework",
+        "exceptions (checked vs unchecked)",
+        "multithreading and synchronization",
+        "garbage collection",
+        "equals and hashCode contract",
+        "streams and lambdas"
+      ],
+      "questions": [
+        {
+          "q": "What is the difference between the JDK, JRE and JVM?",
+          "difficulty": 1,
+          "points": [
+            "JVM executes bytecode",
+            "JRE is the JVM plus core libraries to run programs",
+            "JDK adds compiler and development tools",
+            "write once run anywhere through bytecode"
+          ]
+        },
+        {
+          "q": "Explain how a HashMap works internally in Java.",
+          "difficulty": 3,
+          "points": [
+            "array of buckets indexed by hash code",
+            "collisions handled with linked lists that become balanced trees",
+            "load factor triggers resizing and rehashing",
+            "equals and hashCode must be consistent"
+          ]
+        },
+        {
+          "q": "What is the difference between checked and unchecked exceptions? Give examples.",
+          "difficulty": 2,
+          "points": [
+            "checked exceptions are verified at compile time",
+            "unchecked exceptions extend RuntimeException",
+            "IOException is checked, NullPointerException is unchecked",
+            "checked exceptions must be caught or declared"
+          ]
+        },
+        {
+          "q": "How does garbage collection work in the JVM, and what are generational collectors?",
+          "difficulty": 4,
+          "points": [
+            "objects unreachable from GC roots are collected",
+            "heap divided into young and old generations",
+            "most objects die young so minor GCs are cheap",
+            "collectors like G1 balance pause time and throughput"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Learn Java (dev.java)",
+          "url": "https://dev.java/learn/",
+          "type": "docs"
+        },
+        {
+          "title": "Effective Java by Joshua Bloch",
+          "url": null,
+          "type": "book"
+        }
+      ]
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "category": "Programming Languages",
+      "aliases": [
+        "c++",
+        "cpp",
+        "stl"
+      ],
+      "related": [
+        "dsa",
+        "oop"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "pointers and references",
+        "RAII and smart pointers",
+        "STL containers and complexity",
+        "virtual functions and vtables",
+        "move semantics",
+        "templates",
+        "memory layout: stack vs heap"
+      ],
+      "questions": [
+        {
+          "q": "What is the difference between a pointer and a reference in C++?",
+          "difficulty": 1,
+          "points": [
+            "references cannot be null and must be initialised",
+            "references cannot be reseated",
+            "pointers support arithmetic",
+            "pointers can be null and reassigned"
+          ]
+        },
+        {
+          "q": "Explain RAII and how smart pointers like unique_ptr and shared_ptr implement it.",
+          "difficulty": 3,
+          "points": [
+            "resource lifetime is tied to object lifetime",
+            "destructor releases the resource automatically",
+            "unique_ptr has single ownership and is movable",
+            "shared_ptr uses reference counting"
+          ]
+        },
+        {
+          "q": "How do virtual functions work and what is a vtable?",
+          "difficulty": 3,
+          "points": [
+            "virtual functions enable runtime polymorphism",
+            "each polymorphic class has a vtable of function pointers",
+            "objects hold a vptr to the vtable",
+            "virtual destructors are needed for base pointers"
+          ]
+        },
+        {
+          "q": "What are move semantics and why do they improve performance?",
+          "difficulty": 4,
+          "points": [
+            "rvalue references bind to temporaries",
+            "move constructors transfer resources instead of copying",
+            "std::move casts to rvalue",
+            "avoids expensive deep copies"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "LearnCpp.com",
+          "url": "https://www.learncpp.com/",
+          "type": "course"
+        },
+        {
+          "title": "cppreference",
+          "url": "https://en.cppreference.com/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "category": "Programming Languages",
+      "aliases": [
+        "javascript",
+        "js",
+        "es6",
+        "ecmascript"
+      ],
+      "related": [
+        "typescript",
+        "react",
+        "nodejs"
+      ],
+      "implied_by": [
+        "react",
+        "nodejs",
+        "typescript"
+      ],
+      "concepts": [
+        "event loop and microtasks",
+        "closures and scope",
+        "this binding",
+        "prototypes",
+        "promises and async/await",
+        "hoisting",
+        "== vs ==="
+      ],
+      "questions": [
+        {
+          "q": "What is the difference between let, const and var?",
+          "difficulty": 1,
+          "points": [
+            "var is function scoped and hoisted",
+            "let and const are block scoped",
+            "const cannot be reassigned",
+            "temporal dead zone for let and const"
+          ]
+        },
+        {
+          "q": "Explain closures with a practical example.",
+          "difficulty": 2,
+          "points": [
+            "a function remembers variables from its lexical scope",
+            "inner function keeps access after outer returns",
+            "used for data privacy and factories",
+            "example such as a counter function"
+          ]
+        },
+        {
+          "q": "How does the JavaScript event loop work? Where do promises fit compared with setTimeout?",
+          "difficulty": 3,
+          "points": [
+            "single threaded call stack",
+            "callbacks queued in task queue",
+            "promise callbacks go to the microtask queue",
+            "microtasks run before the next macrotask"
+          ]
+        },
+        {
+          "q": "How does prototypal inheritance differ from classical inheritance?",
+          "difficulty": 4,
+          "points": [
+            "objects inherit directly from other objects",
+            "prototype chain lookup",
+            "class syntax is sugar over prototypes",
+            "Object.create sets the prototype"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "The Modern JavaScript Tutorial",
+          "url": "https://javascript.info/",
+          "type": "course"
+        },
+        {
+          "title": "MDN JavaScript Guide",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "category": "Programming Languages",
+      "aliases": [
+        "typescript"
+      ],
+      "related": [
+        "javascript",
+        "react"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "structural typing",
+        "interfaces vs type aliases",
+        "generics",
+        "union and intersection types",
+        "type narrowing",
+        "utility types"
+      ],
+      "questions": [
+        {
+          "q": "What problems does TypeScript solve over plain JavaScript?",
+          "difficulty": 1,
+          "points": [
+            "static type checking catches errors at compile time",
+            "better editor tooling and autocomplete",
+            "self-documenting code",
+            "compiles down to JavaScript"
+          ]
+        },
+        {
+          "q": "What is the difference between an interface and a type alias?",
+          "difficulty": 2,
+          "points": [
+            "interfaces can be merged by declaration",
+            "type aliases can express unions and primitives",
+            "both describe object shapes",
+            "interfaces are extendable with extends"
+          ]
+        },
+        {
+          "q": "Explain generics with an example of a reusable function.",
+          "difficulty": 3,
+          "points": [
+            "generics parameterise types",
+            "preserve type information across inputs and outputs",
+            "constraints with extends",
+            "example like identity or a typed fetch helper"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "TypeScript Handbook",
+          "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "dsa",
+      "name": "Data Structures & Algorithms",
+      "category": "DSA",
+      "aliases": [
+        "data structures",
+        "algorithms",
+        "dsa",
+        "leetcode",
+        "competitive programming",
+        "codeforces",
+        "codechef",
+        "problem solving"
+      ],
+      "related": [
+        "dynamic_programming",
+        "cpp",
+        "java"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "time and space complexity",
+        "arrays, strings and hashing",
+        "two pointers and sliding window",
+        "stacks and queues",
+        "trees and BST",
+        "heaps",
+        "graphs: BFS and DFS",
+        "binary search",
+        "sorting"
+      ],
+      "questions": [
+        {
+          "q": "How would you find whether an array contains two numbers that add up to a target? Discuss complexity.",
+          "difficulty": 1,
+          "points": [
+            "brute force is O(n^2)",
+            "use a hash map to store seen values",
+            "single pass O(n) time and O(n) space",
+            "two pointers works on a sorted array"
+          ]
+        },
+        {
+          "q": "Find the length of the longest substring without repeating characters.",
+          "difficulty": 2,
+          "points": [
+            "sliding window with two pointers",
+            "hash map or set of last seen positions",
+            "move left pointer past duplicates",
+            "O(n) time"
+          ]
+        },
+        {
+          "q": "Explain the difference between BFS and DFS and when you would use each.",
+          "difficulty": 2,
+          "points": [
+            "BFS uses a queue and explores level by level",
+            "DFS uses a stack or recursion and goes deep first",
+            "BFS finds shortest path in unweighted graphs",
+            "DFS is useful for cycle detection and topological sort"
+          ]
+        },
+        {
+          "q": "Design an algorithm to find the k most frequent elements in an array.",
+          "difficulty": 3,
+          "points": [
+            "count frequencies with a hash map",
+            "use a min-heap of size k for O(n log k)",
+            "bucket sort gives O(n)",
+            "discuss trade-offs"
+          ]
+        },
+        {
+          "q": "How would you detect a cycle in a directed graph and produce a topological ordering?",
+          "difficulty": 4,
+          "points": [
+            "DFS with visiting and visited states",
+            "back edge indicates a cycle",
+            "Kahn's algorithm uses in-degree and a queue",
+            "if not all nodes are processed a cycle exists"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "NeetCode Roadmap",
+          "url": "https://neetcode.io/roadmap",
+          "type": "practice"
+        },
+        {
+          "title": "Striver's A2Z DSA Sheet (takeUforward)",
+          "url": "https://takeuforward.org/",
+          "type": "practice"
+        },
+        {
+          "title": "LeetCode Problem Set",
+          "url": "https://leetcode.com/problemset/",
+          "type": "practice"
+        }
+      ]
+    },
+    {
+      "id": "dynamic_programming",
+      "name": "Dynamic Programming",
+      "category": "DSA",
+      "aliases": [
+        "dynamic programming",
+        "dp",
+        "memoization"
+      ],
+      "related": [
+        "dsa"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "overlapping subproblems",
+        "optimal substructure",
+        "memoization vs tabulation",
+        "state definition and transitions",
+        "space optimisation",
+        "classic patterns: knapsack, LIS, LCS, grid paths"
+      ],
+      "questions": [
+        {
+          "q": "What makes a problem suitable for dynamic programming?",
+          "difficulty": 1,
+          "points": [
+            "overlapping subproblems",
+            "optimal substructure",
+            "results of subproblems can be cached",
+            "contrast with greedy and divide and conquer"
+          ]
+        },
+        {
+          "q": "Solve the climbing stairs or coin change problem and explain memoization versus tabulation.",
+          "difficulty": 2,
+          "points": [
+            "define the state clearly",
+            "write the recurrence relation",
+            "memoization is top-down recursion with cache",
+            "tabulation is bottom-up iteration"
+          ]
+        },
+        {
+          "q": "Find the longest increasing subsequence. Can you do better than O(n^2)?",
+          "difficulty": 4,
+          "points": [
+            "O(n^2) DP where dp[i] is LIS ending at i",
+            "patience sorting with binary search",
+            "O(n log n) using tails array",
+            "reconstruct the sequence with parent pointers"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "AtCoder Educational DP Contest",
+          "url": "https://atcoder.jp/contests/dp",
+          "type": "practice"
+        },
+        {
+          "title": "CP-Algorithms",
+          "url": "https://cp-algorithms.com/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "oop",
+      "name": "Object-Oriented Programming",
+      "category": "CS Fundamentals",
+      "aliases": [
+        "oop",
+        "oops",
+        "object oriented",
+        "object-oriented",
+        "design patterns",
+        "solid principles"
+      ],
+      "related": [
+        "java",
+        "cpp"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "encapsulation",
+        "abstraction",
+        "inheritance",
+        "polymorphism",
+        "composition over inheritance",
+        "SOLID principles",
+        "common design patterns"
+      ],
+      "questions": [
+        {
+          "q": "Explain the four pillars of OOP with a real-world example.",
+          "difficulty": 1,
+          "points": [
+            "encapsulation hides internal state",
+            "abstraction exposes only essential behaviour",
+            "inheritance reuses behaviour from a parent",
+            "polymorphism lets one interface have many forms"
+          ]
+        },
+        {
+          "q": "What is the difference between method overloading and overriding?",
+          "difficulty": 2,
+          "points": [
+            "overloading is same name different parameters",
+            "overloading is resolved at compile time",
+            "overriding redefines a parent method in a subclass",
+            "overriding enables runtime polymorphism"
+          ]
+        },
+        {
+          "q": "Explain the SOLID principles and give an example of violating one.",
+          "difficulty": 3,
+          "points": [
+            "single responsibility",
+            "open closed",
+            "Liskov substitution",
+            "interface segregation",
+            "dependency inversion"
+          ]
+        },
+        {
+          "q": "When would you prefer composition over inheritance? Describe a design pattern that uses composition.",
+          "difficulty": 4,
+          "points": [
+            "inheritance creates tight coupling",
+            "composition allows swapping behaviour at runtime",
+            "strategy or decorator pattern",
+            "avoid fragile base class problems"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Refactoring.Guru – Design Patterns",
+          "url": "https://refactoring.guru/design-patterns",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "dbms",
+      "name": "DBMS",
+      "category": "CS Fundamentals",
+      "aliases": [
+        "dbms",
+        "database management",
+        "normalization",
+        "acid properties",
+        "rdbms"
+      ],
+      "related": [
+        "sql"
+      ],
+      "implied_by": [
+        "sql"
+      ],
+      "concepts": [
+        "ACID properties",
+        "normal forms",
+        "indexing with B+ trees",
+        "transactions and isolation levels",
+        "joins",
+        "keys: primary, foreign, candidate",
+        "concurrency control"
+      ],
+      "questions": [
+        {
+          "q": "What are the ACID properties of a transaction?",
+          "difficulty": 1,
+          "points": [
+            "atomicity: all or nothing",
+            "consistency: valid state to valid state",
+            "isolation: concurrent transactions do not interfere",
+            "durability: committed data survives failures"
+          ]
+        },
+        {
+          "q": "Explain normalization up to 3NF with an example.",
+          "difficulty": 2,
+          "points": [
+            "1NF removes repeating groups with atomic values",
+            "2NF removes partial dependency on composite key",
+            "3NF removes transitive dependency",
+            "reduces redundancy and update anomalies"
+          ]
+        },
+        {
+          "q": "How does a database index work, and when can an index hurt performance?",
+          "difficulty": 3,
+          "points": [
+            "B+ tree gives logarithmic lookups",
+            "indexes speed reads on filtered columns",
+            "indexes slow down writes and use storage",
+            "low selectivity columns benefit little"
+          ]
+        },
+        {
+          "q": "Explain transaction isolation levels and the anomalies each prevents.",
+          "difficulty": 4,
+          "points": [
+            "read uncommitted allows dirty reads",
+            "read committed prevents dirty reads",
+            "repeatable read prevents non-repeatable reads",
+            "serializable prevents phantom reads"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "CMU 15-445 Database Systems",
+          "url": "https://15445.courses.cs.cmu.edu/",
+          "type": "course"
+        }
+      ]
+    },
+    {
+      "id": "operating_systems",
+      "name": "Operating Systems",
+      "category": "CS Fundamentals",
+      "aliases": [
+        "operating systems",
+        "operating system",
+        "multithreading",
+        "concurrency",
+        "process scheduling"
+      ],
+      "related": [
+        "linux"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "process vs thread",
+        "CPU scheduling",
+        "deadlocks",
+        "synchronisation primitives",
+        "virtual memory and paging",
+        "context switching"
+      ],
+      "questions": [
+        {
+          "q": "What is the difference between a process and a thread?",
+          "difficulty": 1,
+          "points": [
+            "process has its own address space",
+            "threads share memory within a process",
+            "thread creation and switching is cheaper",
+            "threads need synchronisation for shared data"
+          ]
+        },
+        {
+          "q": "What is a deadlock? State the four necessary conditions and how to prevent it.",
+          "difficulty": 2,
+          "points": [
+            "mutual exclusion",
+            "hold and wait",
+            "no preemption",
+            "circular wait",
+            "break a condition, e.g. lock ordering"
+          ]
+        },
+        {
+          "q": "Explain virtual memory and paging. What happens on a page fault?",
+          "difficulty": 3,
+          "points": [
+            "virtual addresses map to physical frames via page tables",
+            "TLB caches translations",
+            "page fault loads the page from disk",
+            "page replacement such as LRU"
+          ]
+        },
+        {
+          "q": "Compare mutexes, semaphores and condition variables.",
+          "difficulty": 4,
+          "points": [
+            "mutex gives exclusive ownership",
+            "semaphore is a counter allowing n holders",
+            "condition variables wait for a predicate",
+            "used with a mutex to avoid lost wakeups"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Operating Systems: Three Easy Pieces",
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+          "type": "book"
+        }
+      ]
+    },
+    {
+      "id": "computer_networks",
+      "name": "Computer Networks",
+      "category": "CS Fundamentals",
+      "aliases": [
+        "computer networks",
+        "computer networking",
+        "tcp/ip",
+        "tcp",
+        "udp",
+        "osi model",
+        "dns"
+      ],
+      "related": [
+        "rest_api"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "OSI and TCP/IP models",
+        "TCP vs UDP",
+        "three-way handshake",
+        "DNS resolution",
+        "HTTP and HTTPS/TLS",
+        "IP addressing and subnets"
+      ],
+      "questions": [
+        {
+          "q": "What is the difference between TCP and UDP? Give a use case for each.",
+          "difficulty": 1,
+          "points": [
+            "TCP is connection oriented and reliable",
+            "UDP is connectionless and faster",
+            "TCP guarantees ordering and retransmission",
+            "UDP for video calls or gaming, TCP for web"
+          ]
+        },
+        {
+          "q": "What happens when you type a URL into the browser and press Enter?",
+          "difficulty": 2,
+          "points": [
+            "DNS resolution to an IP address",
+            "TCP handshake and TLS handshake",
+            "HTTP request and response",
+            "browser parses and renders HTML"
+          ]
+        },
+        {
+          "q": "Explain how HTTPS secures communication.",
+          "difficulty": 3,
+          "points": [
+            "TLS handshake negotiates keys",
+            "certificates verify server identity",
+            "asymmetric crypto to exchange a symmetric session key",
+            "symmetric encryption for data"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Kurose & Ross – Computer Networking",
+          "url": "https://gaia.cs.umass.edu/kurose_ross/",
+          "type": "book"
+        },
+        {
+          "title": "High Performance Browser Networking",
+          "url": "https://hpbn.co/",
+          "type": "book"
+        }
+      ]
+    },
+    {
+      "id": "machine_learning",
+      "name": "Machine Learning",
+      "category": "Machine Learning",
+      "aliases": [
+        "machine learning",
+        "ml",
+        "supervised learning",
+        "unsupervised learning",
+        "regression",
+        "classification",
+        "xgboost",
+        "random forest"
+      ],
+      "related": [
+        "scikit_learn",
+        "statistics",
+        "deep_learning"
+      ],
+      "implied_by": [
+        "scikit_learn",
+        "deep_learning",
+        "nlp",
+        "computer_vision"
+      ],
+      "concepts": [
+        "bias-variance trade-off",
+        "overfitting and regularisation",
+        "train/validation/test splits and cross-validation",
+        "evaluation metrics",
+        "feature engineering",
+        "gradient descent",
+        "tree ensembles"
+      ],
+      "questions": [
+        {
+          "q": "What is overfitting and how do you detect and prevent it?",
+          "difficulty": 1,
+          "points": [
+            "model memorises training data and fails to generalise",
+            "detected by gap between train and validation performance",
+            "regularisation, more data, simpler model",
+            "cross-validation and early stopping"
+          ]
+        },
+        {
+          "q": "Explain the bias-variance trade-off.",
+          "difficulty": 2,
+          "points": [
+            "bias is error from wrong assumptions, causes underfitting",
+            "variance is sensitivity to training data, causes overfitting",
+            "total error includes bias squared, variance and noise",
+            "model complexity moves the balance"
+          ]
+        },
+        {
+          "q": "Your classifier has 98% accuracy on a fraud dataset. Why might that be misleading and what would you use instead?",
+          "difficulty": 3,
+          "points": [
+            "class imbalance makes accuracy misleading",
+            "use precision, recall, F1 or PR-AUC",
+            "confusion matrix",
+            "resampling or class weights and threshold tuning"
+          ]
+        },
+        {
+          "q": "How do random forests and gradient boosting differ?",
+          "difficulty": 4,
+          "points": [
+            "random forest uses bagging of independent trees",
+            "boosting builds trees sequentially on residual errors",
+            "random forest reduces variance",
+            "boosting reduces bias and needs careful tuning"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Google Machine Learning Crash Course",
+          "url": "https://developers.google.com/machine-learning/crash-course",
+          "type": "course"
+        },
+        {
+          "title": "Machine Learning Specialization (Andrew Ng)",
+          "url": "https://www.coursera.org/specializations/machine-learning-introduction",
+          "type": "course"
+        }
+      ]
+    },
+    {
+      "id": "deep_learning",
+      "name": "Deep Learning",
+      "category": "Machine Learning",
+      "aliases": [
+        "deep learning",
+        "neural network",
+        "neural networks",
+        "cnn",
+        "rnn",
+        "lstm",
+        "backpropagation"
+      ],
+      "related": [
+        "pytorch",
+        "tensorflow",
+        "machine_learning"
+      ],
+      "implied_by": [
+        "pytorch",
+        "tensorflow",
+        "computer_vision",
+        "transformers"
+      ],
+      "concepts": [
+        "backpropagation",
+        "activation functions",
+        "vanishing gradients",
+        "optimisers (SGD, Adam)",
+        "batch normalisation and dropout",
+        "CNNs and RNNs",
+        "transfer learning"
+      ],
+      "questions": [
+        {
+          "q": "Why do neural networks need non-linear activation functions?",
+          "difficulty": 1,
+          "points": [
+            "without non-linearity layers collapse into a linear model",
+            "ReLU, sigmoid and tanh",
+            "non-linearity lets the network learn complex functions",
+            "ReLU helps with vanishing gradients"
+          ]
+        },
+        {
+          "q": "Explain backpropagation in simple terms.",
+          "difficulty": 2,
+          "points": [
+            "forward pass computes loss",
+            "chain rule computes gradients layer by layer",
+            "gradients flow backward from output",
+            "weights updated by an optimiser"
+          ]
+        },
+        {
+          "q": "What causes vanishing gradients and how do modern architectures address it?",
+          "difficulty": 3,
+          "points": [
+            "repeated multiplication of small derivatives",
+            "sigmoid or tanh saturation",
+            "ReLU activations and careful initialisation",
+            "residual connections, normalisation, LSTMs"
+          ]
+        },
+        {
+          "q": "How would you fine-tune a pretrained CNN on a small dataset?",
+          "difficulty": 4,
+          "points": [
+            "transfer learning from ImageNet weights",
+            "freeze early layers and train the head first",
+            "lower learning rate for unfrozen layers",
+            "data augmentation to avoid overfitting"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Dive into Deep Learning",
+          "url": "https://d2l.ai/",
+          "type": "book"
+        },
+        {
+          "title": "Practical Deep Learning (fast.ai)",
+          "url": "https://course.fast.ai/",
+          "type": "course"
+        }
+      ]
+    },
+    {
+      "id": "nlp",
+      "name": "Natural Language Processing",
+      "category": "Machine Learning",
+      "aliases": [
+        "nlp",
+        "natural language processing",
+        "text classification",
+        "named entity recognition",
+        "sentiment analysis",
+        "tokenization",
+        "word2vec"
+      ],
+      "related": [
+        "transformers",
+        "llms"
+      ],
+      "implied_by": [
+        "transformers"
+      ],
+      "concepts": [
+        "tokenisation",
+        "word embeddings",
+        "TF-IDF",
+        "sequence models",
+        "attention",
+        "evaluation metrics like BLEU and F1"
+      ],
+      "questions": [
+        {
+          "q": "What is the difference between TF-IDF and word embeddings?",
+          "difficulty": 1,
+          "points": [
+            "TF-IDF is sparse and count based",
+            "embeddings are dense vectors",
+            "embeddings capture semantic similarity",
+            "TF-IDF ignores word order and meaning"
+          ]
+        },
+        {
+          "q": "Why did transformers replace RNNs for most NLP tasks?",
+          "difficulty": 2,
+          "points": [
+            "self-attention captures long range dependencies",
+            "parallel processing of tokens",
+            "RNNs suffer from vanishing gradients",
+            "scales well with data and compute"
+          ]
+        },
+        {
+          "q": "How would you build a sentiment classifier for product reviews end to end?",
+          "difficulty": 3,
+          "points": [
+            "data collection and labelling",
+            "baseline with TF-IDF and logistic regression",
+            "fine-tune a pretrained transformer",
+            "evaluate with F1 and error analysis"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Hugging Face Learn",
+          "url": "https://huggingface.co/learn",
+          "type": "course"
+        },
+        {
+          "title": "Stanford CS224N",
+          "url": "https://web.stanford.edu/class/cs224n/",
+          "type": "course"
+        }
+      ]
+    },
+    {
+      "id": "computer_vision",
+      "name": "Computer Vision",
+      "category": "Machine Learning",
+      "aliases": [
+        "computer vision",
+        "opencv",
+        "image classification",
+        "object detection",
+        "yolo",
+        "image segmentation"
+      ],
+      "related": [
+        "deep_learning",
+        "pytorch"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "convolutions and pooling",
+        "receptive fields",
+        "object detection (YOLO, Faster R-CNN)",
+        "segmentation",
+        "augmentation",
+        "IoU and mAP"
+      ],
+      "questions": [
+        {
+          "q": "What does a convolution layer learn, and why are CNNs good for images?",
+          "difficulty": 1,
+          "points": [
+            "filters detect local patterns like edges",
+            "weight sharing reduces parameters",
+            "translation invariance",
+            "hierarchy of features"
+          ]
+        },
+        {
+          "q": "Explain IoU and mAP for object detection.",
+          "difficulty": 3,
+          "points": [
+            "IoU is overlap divided by union of boxes",
+            "threshold decides true positives",
+            "precision-recall curve per class",
+            "mAP averages AP across classes"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Stanford CS231n",
+          "url": "https://cs231n.github.io/",
+          "type": "course"
+        }
+      ]
+    },
+    {
+      "id": "pytorch",
+      "name": "PyTorch",
+      "category": "Machine Learning",
+      "aliases": [
+        "pytorch",
+        "torch"
+      ],
+      "related": [
+        "tensorflow",
+        "deep_learning"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "tensors and autograd",
+        "nn.Module",
+        "DataLoader and Dataset",
+        "training loop",
+        "GPU usage",
+        "model saving"
+      ],
+      "questions": [
+        {
+          "q": "Walk me through a minimal PyTorch training loop.",
+          "difficulty": 2,
+          "points": [
+            "forward pass through the model",
+            "compute loss",
+            "optimizer.zero_grad then loss.backward",
+            "optimizer.step",
+            "iterate over a DataLoader for epochs"
+          ]
+        },
+        {
+          "q": "How does autograd work in PyTorch?",
+          "difficulty": 3,
+          "points": [
+            "builds a dynamic computation graph",
+            "tensors with requires_grad track operations",
+            "backward applies the chain rule",
+            "gradients accumulate in .grad"
+          ]
+        },
+        {
+          "q": "Why do we call model.eval() and torch.no_grad() during inference?",
+          "difficulty": 2,
+          "points": [
+            "eval switches dropout and batch norm behaviour",
+            "no_grad disables gradient tracking",
+            "saves memory and compute",
+            "gives deterministic inference"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "PyTorch Tutorials",
+          "url": "https://pytorch.org/tutorials/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "tensorflow",
+      "name": "TensorFlow / Keras",
+      "category": "Machine Learning",
+      "aliases": [
+        "tensorflow",
+        "keras",
+        "tf.keras"
+      ],
+      "related": [
+        "pytorch",
+        "deep_learning"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "Sequential and Functional APIs",
+        "compile and fit",
+        "callbacks",
+        "tf.data pipelines",
+        "SavedModel export"
+      ],
+      "questions": [
+        {
+          "q": "What is the difference between the Keras Sequential and Functional APIs?",
+          "difficulty": 2,
+          "points": [
+            "Sequential stacks layers linearly",
+            "Functional supports multiple inputs and outputs",
+            "Functional allows shared layers and branching",
+            "both compile and fit the same way"
+          ]
+        },
+        {
+          "q": "How would you use callbacks to prevent overfitting in Keras?",
+          "difficulty": 2,
+          "points": [
+            "EarlyStopping monitors validation loss",
+            "ModelCheckpoint saves the best weights",
+            "ReduceLROnPlateau lowers learning rate",
+            "restore_best_weights"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "TensorFlow Tutorials",
+          "url": "https://www.tensorflow.org/tutorials",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "scikit_learn",
+      "name": "scikit-learn",
+      "category": "Machine Learning",
+      "aliases": [
+        "scikit-learn",
+        "sklearn",
+        "scikit learn"
+      ],
+      "related": [
+        "machine_learning",
+        "data_analysis"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "estimator API (fit/predict/transform)",
+        "pipelines",
+        "cross-validation",
+        "GridSearchCV",
+        "preprocessing and data leakage"
+      ],
+      "questions": [
+        {
+          "q": "Why should preprocessing live inside a scikit-learn Pipeline?",
+          "difficulty": 2,
+          "points": [
+            "prevents data leakage during cross-validation",
+            "fit transformers only on training folds",
+            "single object for training and inference",
+            "works with grid search"
+          ]
+        },
+        {
+          "q": "How does GridSearchCV choose the best hyperparameters?",
+          "difficulty": 2,
+          "points": [
+            "exhaustive search over a parameter grid",
+            "k-fold cross-validation for each combination",
+            "scores with a chosen metric",
+            "refits the best model on all training data"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "scikit-learn User Guide",
+          "url": "https://scikit-learn.org/stable/user_guide.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "statistics",
+      "name": "Statistics & Probability",
+      "category": "Data & Analytics",
+      "aliases": [
+        "statistics",
+        "statistical",
+        "probability",
+        "hypothesis testing",
+        "a/b testing",
+        "ab testing"
+      ],
+      "related": [
+        "machine_learning",
+        "data_analysis"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "distributions",
+        "central limit theorem",
+        "hypothesis testing and p-values",
+        "confidence intervals",
+        "Bayes theorem",
+        "correlation vs causation"
+      ],
+      "questions": [
+        {
+          "q": "What is a p-value, and what does it not tell you?",
+          "difficulty": 2,
+          "points": [
+            "probability of data at least as extreme given the null is true",
+            "not the probability the null hypothesis is true",
+            "compare against a significance level",
+            "does not measure effect size"
+          ]
+        },
+        {
+          "q": "Explain the central limit theorem and why it matters.",
+          "difficulty": 2,
+          "points": [
+            "sample means approach a normal distribution",
+            "holds as sample size grows regardless of population",
+            "enables confidence intervals and tests",
+            "requires independent samples"
+          ]
+        },
+        {
+          "q": "How would you design an A/B test for a new checkout button?",
+          "difficulty": 3,
+          "points": [
+            "define the primary metric and hypothesis",
+            "randomise users into control and treatment",
+            "calculate sample size and power",
+            "check significance and guard against peeking"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Khan Academy – Statistics and Probability",
+          "url": "https://www.khanacademy.org/math/statistics-probability",
+          "type": "course"
+        },
+        {
+          "title": "Think Stats",
+          "url": "https://greenteapress.com/wp/think-stats-2e/",
+          "type": "book"
+        }
+      ]
+    },
+    {
+      "id": "data_analysis",
+      "name": "Data Analysis (Pandas/NumPy)",
+      "category": "Data & Analytics",
+      "aliases": [
+        "pandas",
+        "numpy",
+        "data analysis",
+        "eda",
+        "exploratory data analysis",
+        "data wrangling",
+        "data cleaning"
+      ],
+      "related": [
+        "python",
+        "statistics",
+        "data_visualization"
+      ],
+      "implied_by": [
+        "scikit_learn"
+      ],
+      "concepts": [
+        "vectorisation",
+        "groupby and aggregation",
+        "merge and join",
+        "handling missing values",
+        "outliers",
+        "memory-efficient dtypes"
+      ],
+      "questions": [
+        {
+          "q": "How do you handle missing values in a dataset?",
+          "difficulty": 1,
+          "points": [
+            "understand why data is missing",
+            "drop rows or columns when appropriate",
+            "impute with mean, median, mode or model",
+            "add missing-indicator features"
+          ]
+        },
+        {
+          "q": "Why is vectorised NumPy/Pandas code faster than Python loops?",
+          "difficulty": 2,
+          "points": [
+            "operations run in optimised C code",
+            "contiguous memory layout",
+            "avoids Python interpreter overhead per element",
+            "broadcasting"
+          ]
+        },
+        {
+          "q": "Explain groupby-apply-combine with an example from a sales dataset.",
+          "difficulty": 2,
+          "points": [
+            "split rows by a key",
+            "apply an aggregation like sum or mean",
+            "combine results into a new frame",
+            "example revenue per region per month"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "pandas User Guide",
+          "url": "https://pandas.pydata.org/docs/user_guide/index.html",
+          "type": "docs"
+        },
+        {
+          "title": "NumPy User Guide",
+          "url": "https://numpy.org/doc/stable/user/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "data_visualization",
+      "name": "Data Visualization & BI",
+      "category": "Data & Analytics",
+      "aliases": [
+        "tableau",
+        "power bi",
+        "powerbi",
+        "matplotlib",
+        "seaborn",
+        "plotly",
+        "data visualization",
+        "dashboards",
+        "excel"
+      ],
+      "related": [
+        "data_analysis"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "choosing chart types",
+        "storytelling with data",
+        "dashboard design",
+        "DAX and calculated fields",
+        "avoiding misleading charts"
+      ],
+      "questions": [
+        {
+          "q": "How do you choose the right chart for a dataset?",
+          "difficulty": 1,
+          "points": [
+            "line for trends over time",
+            "bar for comparing categories",
+            "scatter for relationships",
+            "avoid pie charts with many slices"
+          ]
+        },
+        {
+          "q": "Describe a dashboard you would build for a sales head. What would be on it and why?",
+          "difficulty": 3,
+          "points": [
+            "start from the decisions the user makes",
+            "headline KPIs with targets",
+            "trend and breakdown views",
+            "filters and drill-down"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Microsoft Learn – Power BI",
+          "url": "https://learn.microsoft.com/en-us/training/powerplatform/power-bi",
+          "type": "course"
+        },
+        {
+          "title": "Matplotlib Tutorials",
+          "url": "https://matplotlib.org/stable/tutorials/index.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "llms",
+      "name": "Large Language Models",
+      "category": "Generative AI",
+      "aliases": [
+        "llm",
+        "llms",
+        "large language model",
+        "large language models",
+        "generative ai",
+        "genai",
+        "gen ai",
+        "gpt",
+        "llama",
+        "gemini",
+        "openai api",
+        "fine-tuning",
+        "lora"
+      ],
+      "related": [
+        "transformers",
+        "rag",
+        "prompt_engineering"
+      ],
+      "implied_by": [
+        "rag",
+        "langchain",
+        "langgraph",
+        "transformers"
+      ],
+      "concepts": [
+        "tokenisation and context windows",
+        "pretraining vs instruction tuning",
+        "temperature and sampling",
+        "hallucination",
+        "fine-tuning vs RAG",
+        "LoRA / PEFT",
+        "evaluation of LLM outputs",
+        "tool calling"
+      ],
+      "questions": [
+        {
+          "q": "What causes LLM hallucinations and how can an application reduce them?",
+          "difficulty": 1,
+          "points": [
+            "models predict likely tokens, not verified facts",
+            "ground answers with retrieved context (RAG)",
+            "ask for citations and allow 'I don't know'",
+            "validate outputs and use lower temperature"
+          ]
+        },
+        {
+          "q": "When would you fine-tune a model versus use RAG?",
+          "difficulty": 2,
+          "points": [
+            "RAG for fresh or private knowledge",
+            "fine-tuning for style, format or task behaviour",
+            "RAG is cheaper to update",
+            "they can be combined"
+          ]
+        },
+        {
+          "q": "Explain temperature, top-p and how they affect generation.",
+          "difficulty": 2,
+          "points": [
+            "temperature scales logits before softmax",
+            "low temperature is more deterministic",
+            "top-p samples from the smallest set with cumulative probability p",
+            "trade-off between creativity and consistency"
+          ]
+        },
+        {
+          "q": "How would you evaluate an LLM feature before shipping it?",
+          "difficulty": 3,
+          "points": [
+            "build a test set of representative inputs",
+            "define metrics such as accuracy, faithfulness, latency, cost",
+            "LLM-as-judge with human spot checks",
+            "track regressions across prompt or model changes"
+          ]
+        },
+        {
+          "q": "How does LoRA make fine-tuning cheaper?",
+          "difficulty": 4,
+          "points": [
+            "freezes base weights",
+            "learns low-rank update matrices",
+            "far fewer trainable parameters",
+            "adapters can be swapped per task"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Neural Networks: Zero to Hero (Andrej Karpathy)",
+          "url": "https://karpathy.ai/zero-to-hero.html",
+          "type": "course"
+        },
+        {
+          "title": "Hugging Face Learn",
+          "url": "https://huggingface.co/learn",
+          "type": "course"
+        }
+      ]
+    },
+    {
+      "id": "transformers",
+      "name": "Transformers & Attention",
+      "category": "Generative AI",
+      "aliases": [
+        "transformer",
+        "transformers",
+        "bert",
+        "attention mechanism",
+        "self-attention",
+        "hugging face",
+        "huggingface"
+      ],
+      "related": [
+        "llms",
+        "nlp"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "self-attention (Q, K, V)",
+        "multi-head attention",
+        "positional encoding",
+        "encoder vs decoder models",
+        "masking",
+        "scaling laws"
+      ],
+      "questions": [
+        {
+          "q": "Explain self-attention using queries, keys and values.",
+          "difficulty": 2,
+          "points": [
+            "each token projects to query, key and value vectors",
+            "attention weights are softmax of query-key dot products",
+            "scaled by square root of dimension",
+            "output is weighted sum of values"
+          ]
+        },
+        {
+          "q": "What is the difference between encoder-only, decoder-only and encoder-decoder transformers?",
+          "difficulty": 3,
+          "points": [
+            "encoder-only like BERT for understanding tasks",
+            "decoder-only like GPT for generation with causal masking",
+            "encoder-decoder like T5 for sequence to sequence",
+            "bidirectional vs autoregressive attention"
+          ]
+        },
+        {
+          "q": "Why do transformers need positional encodings?",
+          "difficulty": 2,
+          "points": [
+            "self-attention is permutation invariant",
+            "positions must be injected",
+            "sinusoidal or learned embeddings",
+            "rotary embeddings in modern LLMs"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "The Illustrated Transformer (Jay Alammar)",
+          "url": "https://jalammar.github.io/illustrated-transformer/",
+          "type": "article"
+        },
+        {
+          "title": "Attention Is All You Need",
+          "url": "https://arxiv.org/abs/1706.03762",
+          "type": "paper"
+        }
+      ]
+    },
+    {
+      "id": "rag",
+      "name": "Retrieval-Augmented Generation",
+      "category": "Generative AI",
+      "aliases": [
+        "rag",
+        "retrieval augmented generation",
+        "retrieval-augmented generation",
+        "semantic search"
+      ],
+      "related": [
+        "vector_databases",
+        "llms",
+        "langchain"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "chunking strategies",
+        "embeddings",
+        "vector similarity search",
+        "hybrid search and re-ranking",
+        "context window management",
+        "evaluation: faithfulness and recall",
+        "citations and grounding"
+      ],
+      "questions": [
+        {
+          "q": "Explain a RAG pipeline end to end.",
+          "difficulty": 1,
+          "points": [
+            "load and chunk documents",
+            "embed chunks and store in a vector database",
+            "embed the query and retrieve top-k similar chunks",
+            "insert retrieved context into the prompt for the LLM"
+          ]
+        },
+        {
+          "q": "How do you choose a chunk size and overlap?",
+          "difficulty": 2,
+          "points": [
+            "small chunks are precise but lose context",
+            "large chunks add noise and cost",
+            "overlap preserves continuity across boundaries",
+            "tune using retrieval evaluation"
+          ]
+        },
+        {
+          "q": "Retrieval returns relevant-looking but wrong chunks. How would you improve it?",
+          "difficulty": 3,
+          "points": [
+            "hybrid search combining BM25 and embeddings",
+            "cross-encoder re-ranking",
+            "metadata filters",
+            "query rewriting or multi-query retrieval"
+          ]
+        },
+        {
+          "q": "How would you evaluate a RAG system?",
+          "difficulty": 4,
+          "points": [
+            "retrieval metrics like recall@k and MRR",
+            "generation faithfulness to context",
+            "answer relevance and correctness",
+            "golden datasets and frameworks like RAGAS"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "RAG paper (Lewis et al., 2020)",
+          "url": "https://arxiv.org/abs/2005.11401",
+          "type": "paper"
+        },
+        {
+          "title": "LangChain documentation",
+          "url": "https://docs.langchain.com/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "vector_databases",
+      "name": "Vector Databases",
+      "category": "Generative AI",
+      "aliases": [
+        "vector database",
+        "vector databases",
+        "vector db",
+        "vector store",
+        "chromadb",
+        "chroma",
+        "pinecone",
+        "faiss",
+        "weaviate",
+        "qdrant",
+        "milvus",
+        "pgvector"
+      ],
+      "related": [
+        "rag"
+      ],
+      "implied_by": [
+        "rag"
+      ],
+      "concepts": [
+        "embeddings and similarity metrics",
+        "approximate nearest neighbour (HNSW, IVF)",
+        "metadata filtering",
+        "persistence and collections",
+        "recall vs latency trade-off"
+      ],
+      "questions": [
+        {
+          "q": "Why do we need a vector database instead of a normal SQL query for semantic search?",
+          "difficulty": 1,
+          "points": [
+            "semantic similarity needs nearest neighbour search over embeddings",
+            "keyword match misses paraphrases",
+            "ANN indexes make search fast at scale",
+            "metadata filters combine with similarity"
+          ]
+        },
+        {
+          "q": "Compare cosine similarity, dot product and Euclidean distance.",
+          "difficulty": 2,
+          "points": [
+            "cosine compares direction only",
+            "dot product includes magnitude",
+            "Euclidean measures straight-line distance",
+            "equivalent ranking for normalised vectors"
+          ]
+        },
+        {
+          "q": "How does HNSW work at a high level?",
+          "difficulty": 4,
+          "points": [
+            "multi-layer proximity graph",
+            "greedy search from top sparse layer",
+            "descends to dense lower layers",
+            "parameters trade recall for speed and memory"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Chroma documentation",
+          "url": "https://docs.trychroma.com/",
+          "type": "docs"
+        },
+        {
+          "title": "Pinecone Learn",
+          "url": "https://www.pinecone.io/learn/",
+          "type": "article"
+        }
+      ]
+    },
+    {
+      "id": "langchain",
+      "name": "LangChain",
+      "category": "Generative AI",
+      "aliases": [
+        "langchain",
+        "lcel"
+      ],
+      "related": [
+        "langgraph",
+        "rag"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "chat models and prompts",
+        "runnables and LCEL",
+        "output parsers and structured output",
+        "retrievers",
+        "tool calling"
+      ],
+      "questions": [
+        {
+          "q": "What problem does LangChain solve, and when would you avoid it?",
+          "difficulty": 1,
+          "points": [
+            "standard interfaces across model providers",
+            "composable chains, retrievers and tools",
+            "speeds up prototyping",
+            "adds abstraction overhead for simple calls"
+          ]
+        },
+        {
+          "q": "How do you get reliable structured output from an LLM?",
+          "difficulty": 2,
+          "points": [
+            "define a schema with Pydantic",
+            "use with_structured_output or tool calling",
+            "validate and retry on parse errors",
+            "keep schemas small and descriptive"
+          ]
+        },
+        {
+          "q": "Explain how a retriever plugs into a chain.",
+          "difficulty": 2,
+          "points": [
+            "retriever takes a query and returns documents",
+            "documents formatted into the prompt",
+            "runnable composition passes question and context",
+            "can swap vector stores without changing the chain"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "LangChain documentation",
+          "url": "https://docs.langchain.com/",
+          "type": "docs"
+        },
+        {
+          "title": "LangChain Academy",
+          "url": "https://academy.langchain.com/",
+          "type": "course"
+        }
+      ]
+    },
+    {
+      "id": "langgraph",
+      "name": "LangGraph & AI Agents",
+      "category": "Generative AI",
+      "aliases": [
+        "langgraph",
+        "ai agents",
+        "ai agent",
+        "agentic",
+        "multi-agent",
+        "crewai",
+        "autogen"
+      ],
+      "related": [
+        "langchain",
+        "llms"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "state graphs: nodes, edges, state",
+        "conditional routing",
+        "checkpointing and memory",
+        "human-in-the-loop with interrupts",
+        "tool-using agents (ReAct)",
+        "parallel branches"
+      ],
+      "questions": [
+        {
+          "q": "What is LangGraph and how is it different from a simple LangChain chain?",
+          "difficulty": 1,
+          "points": [
+            "models workflows as a graph of nodes and edges",
+            "supports cycles and loops",
+            "explicit shared state",
+            "checkpointing for memory and resumption"
+          ]
+        },
+        {
+          "q": "How would you add human-in-the-loop approval to an agent workflow?",
+          "difficulty": 3,
+          "points": [
+            "pause the graph with an interrupt",
+            "persist state with a checkpointer",
+            "resume with the human's input",
+            "thread id identifies the conversation"
+          ]
+        },
+        {
+          "q": "How do you stop an agent from looping forever or calling the wrong tool?",
+          "difficulty": 3,
+          "points": [
+            "recursion or step limits",
+            "clear tool descriptions and schemas",
+            "conditional edges with explicit exit criteria",
+            "logging and tracing to debug"
+          ]
+        },
+        {
+          "q": "Describe the ReAct pattern.",
+          "difficulty": 2,
+          "points": [
+            "interleaves reasoning and acting",
+            "model chooses a tool call",
+            "observation is fed back",
+            "loop until a final answer"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "LangChain Academy – Intro to LangGraph",
+          "url": "https://academy.langchain.com/",
+          "type": "course"
+        },
+        {
+          "title": "LangChain documentation (LangGraph)",
+          "url": "https://docs.langchain.com/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "prompt_engineering",
+      "name": "Prompt Engineering",
+      "category": "Generative AI",
+      "aliases": [
+        "prompt engineering",
+        "prompting",
+        "prompt design",
+        "few-shot",
+        "chain of thought"
+      ],
+      "related": [
+        "llms"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "clear instructions and role",
+        "few-shot examples",
+        "structured output formats",
+        "chain-of-thought / reasoning",
+        "prompt injection risks",
+        "iterating with evals"
+      ],
+      "questions": [
+        {
+          "q": "What makes a prompt effective? Show how you would improve a vague one.",
+          "difficulty": 1,
+          "points": [
+            "clear task and context",
+            "explicit output format",
+            "examples of good outputs",
+            "constraints and edge cases"
+          ]
+        },
+        {
+          "q": "What is prompt injection and how would you defend against it?",
+          "difficulty": 3,
+          "points": [
+            "untrusted input overrides instructions",
+            "separate instructions from data",
+            "least privilege for tools",
+            "validate outputs and require confirmation for risky actions"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Prompt Engineering Guide",
+          "url": "https://www.promptingguide.ai/",
+          "type": "docs"
+        },
+        {
+          "title": "Claude prompt engineering overview",
+          "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "mlops",
+      "name": "MLOps & Model Deployment",
+      "category": "Machine Learning",
+      "aliases": [
+        "mlops",
+        "mlflow",
+        "model deployment",
+        "kubeflow",
+        "dvc",
+        "model serving",
+        "model monitoring"
+      ],
+      "related": [
+        "docker",
+        "machine_learning"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "experiment tracking",
+        "model registry",
+        "serving via APIs",
+        "data and concept drift",
+        "CI/CD for models",
+        "reproducibility"
+      ],
+      "questions": [
+        {
+          "q": "How would you deploy a trained model so other services can use it?",
+          "difficulty": 2,
+          "points": [
+            "serialise the model",
+            "wrap in an API such as FastAPI",
+            "containerise with Docker",
+            "monitor latency and errors"
+          ]
+        },
+        {
+          "q": "What is data drift and how would you detect it in production?",
+          "difficulty": 3,
+          "points": [
+            "input distribution changes over time",
+            "compare live features to training distribution",
+            "statistical tests like PSI or KS",
+            "alerting and retraining triggers"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "MLflow documentation",
+          "url": "https://mlflow.org/docs/latest/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "category": "Web Development",
+      "aliases": [
+        "react",
+        "react.js",
+        "reactjs",
+        "next.js",
+        "nextjs",
+        "redux"
+      ],
+      "related": [
+        "javascript",
+        "typescript",
+        "html_css"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "components and props",
+        "state and hooks",
+        "useEffect and lifecycle",
+        "reconciliation and keys",
+        "lifting state and context",
+        "memoisation",
+        "server vs client rendering"
+      ],
+      "questions": [
+        {
+          "q": "What is the difference between state and props?",
+          "difficulty": 1,
+          "points": [
+            "props are passed from parent and read-only",
+            "state is owned by the component",
+            "state changes trigger re-render",
+            "lift state up to share it"
+          ]
+        },
+        {
+          "q": "Why are keys important when rendering lists?",
+          "difficulty": 2,
+          "points": [
+            "help React identify which items changed",
+            "stable unique keys preserve component state",
+            "index keys break on reordering",
+            "used during reconciliation"
+          ]
+        },
+        {
+          "q": "Explain useEffect, its dependency array and cleanup.",
+          "difficulty": 2,
+          "points": [
+            "runs side effects after render",
+            "dependency array controls when it re-runs",
+            "cleanup runs before next effect and on unmount",
+            "avoid missing dependencies and stale closures"
+          ]
+        },
+        {
+          "q": "How would you find and fix unnecessary re-renders in a large React app?",
+          "difficulty": 4,
+          "points": [
+            "React DevTools profiler",
+            "React.memo, useMemo, useCallback",
+            "split context or colocate state",
+            "virtualise long lists"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "react.dev – Learn React",
+          "url": "https://react.dev/learn",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js / Express",
+      "category": "Web Development",
+      "aliases": [
+        "node.js",
+        "nodejs",
+        "express.js",
+        "expressjs",
+        "nestjs"
+      ],
+      "related": [
+        "javascript",
+        "rest_api"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "non-blocking I/O",
+        "event loop phases",
+        "middleware",
+        "error handling",
+        "streams",
+        "clustering and worker threads"
+      ],
+      "questions": [
+        {
+          "q": "Why is Node.js good for I/O-heavy servers but weaker for CPU-heavy work?",
+          "difficulty": 2,
+          "points": [
+            "single-threaded event loop",
+            "non-blocking asynchronous I/O",
+            "CPU work blocks the loop",
+            "use worker threads or separate services"
+          ]
+        },
+        {
+          "q": "What is middleware in Express? Give examples.",
+          "difficulty": 1,
+          "points": [
+            "functions with req, res, next",
+            "run in order in the request pipeline",
+            "authentication, logging, body parsing",
+            "error-handling middleware has four arguments"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Node.js – Learn",
+          "url": "https://nodejs.org/en/learn",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "html_css",
+      "name": "HTML & CSS",
+      "category": "Web Development",
+      "aliases": [
+        "html",
+        "css",
+        "html5",
+        "css3",
+        "tailwind",
+        "tailwindcss",
+        "bootstrap",
+        "responsive design"
+      ],
+      "related": [
+        "react",
+        "javascript"
+      ],
+      "implied_by": [
+        "react"
+      ],
+      "concepts": [
+        "semantic HTML",
+        "box model",
+        "flexbox and grid",
+        "specificity and cascade",
+        "responsive design",
+        "accessibility"
+      ],
+      "questions": [
+        {
+          "q": "Explain the CSS box model.",
+          "difficulty": 1,
+          "points": [
+            "content, padding, border, margin",
+            "box-sizing border-box includes padding and border",
+            "margins can collapse vertically",
+            "affects layout width calculations"
+          ]
+        },
+        {
+          "q": "When would you use Flexbox versus CSS Grid?",
+          "difficulty": 2,
+          "points": [
+            "flexbox is one-dimensional",
+            "grid is two-dimensional",
+            "flexbox for components and alignment",
+            "grid for page layouts"
+          ]
+        },
+        {
+          "q": "How do you make a web page accessible?",
+          "difficulty": 3,
+          "points": [
+            "semantic elements and landmarks",
+            "alt text and labels",
+            "keyboard navigation and focus states",
+            "colour contrast and ARIA only when needed"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "MDN – Learn web development",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn",
+          "type": "docs"
+        },
+        {
+          "title": "web.dev – Learn CSS",
+          "url": "https://web.dev/learn/css",
+          "type": "course"
+        }
+      ]
+    },
+    {
+      "id": "rest_api",
+      "name": "REST APIs",
+      "category": "Web Development",
+      "aliases": [
+        "rest api",
+        "rest apis",
+        "restful",
+        "api development",
+        "graphql",
+        "microservice apis"
+      ],
+      "related": [
+        "fastapi",
+        "nodejs",
+        "django_flask"
+      ],
+      "implied_by": [
+        "fastapi",
+        "django_flask",
+        "nodejs",
+        "spring_boot"
+      ],
+      "concepts": [
+        "HTTP methods and status codes",
+        "statelessness",
+        "idempotency",
+        "authentication (JWT, OAuth)",
+        "pagination",
+        "versioning",
+        "rate limiting"
+      ],
+      "questions": [
+        {
+          "q": "What are the main HTTP methods and which are idempotent?",
+          "difficulty": 1,
+          "points": [
+            "GET reads, POST creates, PUT replaces, PATCH updates, DELETE removes",
+            "GET, PUT and DELETE are idempotent",
+            "POST is not idempotent",
+            "safe methods do not change state"
+          ]
+        },
+        {
+          "q": "How would you design authentication for a REST API?",
+          "difficulty": 3,
+          "points": [
+            "token-based auth such as JWT",
+            "short-lived access tokens with refresh tokens",
+            "HTTPS everywhere",
+            "OAuth for third-party access"
+          ]
+        },
+        {
+          "q": "How would you paginate a large collection endpoint?",
+          "difficulty": 2,
+          "points": [
+            "offset and limit is simple but slow for deep pages",
+            "cursor-based pagination is stable",
+            "return next cursor or links",
+            "consistent sort order"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "MDN – HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "category": "Web Development",
+      "aliases": [
+        "fastapi",
+        "pydantic",
+        "uvicorn"
+      ],
+      "related": [
+        "python",
+        "rest_api"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "path operations",
+        "Pydantic validation",
+        "dependency injection",
+        "async endpoints",
+        "OpenAPI docs",
+        "background tasks"
+      ],
+      "questions": [
+        {
+          "q": "Why is FastAPI popular for ML and AI backends?",
+          "difficulty": 1,
+          "points": [
+            "type hints drive validation with Pydantic",
+            "automatic OpenAPI documentation",
+            "async support for I/O",
+            "fast and easy to learn"
+          ]
+        },
+        {
+          "q": "When should a FastAPI endpoint be async def versus def?",
+          "difficulty": 3,
+          "points": [
+            "async def for awaitable I/O",
+            "blocking calls in async def block the event loop",
+            "def endpoints run in a thread pool",
+            "CPU-heavy work belongs in workers"
+          ]
+        },
+        {
+          "q": "How does dependency injection work in FastAPI?",
+          "difficulty": 2,
+          "points": [
+            "Depends declares dependencies",
+            "used for DB sessions and auth",
+            "dependencies can yield for cleanup",
+            "easy to override in tests"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "FastAPI Tutorial",
+          "url": "https://fastapi.tiangolo.com/tutorial/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "django_flask",
+      "name": "Django / Flask",
+      "category": "Web Development",
+      "aliases": [
+        "django",
+        "flask",
+        "django rest framework",
+        "drf"
+      ],
+      "related": [
+        "python",
+        "rest_api"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "MVT architecture",
+        "ORM and migrations",
+        "middleware",
+        "authentication",
+        "blueprints (Flask)",
+        "WSGI"
+      ],
+      "questions": [
+        {
+          "q": "Compare Django and Flask. When would you pick each?",
+          "difficulty": 1,
+          "points": [
+            "Django is batteries-included with ORM and admin",
+            "Flask is minimal and flexible",
+            "Django for larger apps with conventions",
+            "Flask for small services and custom stacks"
+          ]
+        },
+        {
+          "q": "How does the Django ORM avoid the N+1 query problem?",
+          "difficulty": 3,
+          "points": [
+            "N+1 happens when related objects load per row",
+            "select_related uses SQL joins for foreign keys",
+            "prefetch_related batches many-to-many lookups",
+            "inspect queries with debug tools"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Django tutorial",
+          "url": "https://docs.djangoproject.com/en/stable/intro/tutorial01/",
+          "type": "docs"
+        },
+        {
+          "title": "Flask documentation",
+          "url": "https://flask.palletsprojects.com/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "spring_boot",
+      "name": "Spring Boot",
+      "category": "Web Development",
+      "aliases": [
+        "spring boot",
+        "springboot",
+        "spring framework",
+        "hibernate",
+        "jpa"
+      ],
+      "related": [
+        "java",
+        "rest_api"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "inversion of control and dependency injection",
+        "auto-configuration",
+        "REST controllers",
+        "Spring Data JPA",
+        "profiles and configuration"
+      ],
+      "questions": [
+        {
+          "q": "What is dependency injection in Spring and why is it useful?",
+          "difficulty": 1,
+          "points": [
+            "container creates and wires beans",
+            "inversion of control",
+            "loose coupling",
+            "easier testing with mocks"
+          ]
+        },
+        {
+          "q": "What does Spring Boot auto-configuration do?",
+          "difficulty": 2,
+          "points": [
+            "configures beans based on classpath",
+            "sensible defaults",
+            "can be overridden by properties",
+            "starter dependencies bundle libraries"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Spring Guides",
+          "url": "https://spring.io/guides",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "category": "Databases",
+      "aliases": [
+        "sql",
+        "mysql",
+        "postgresql",
+        "postgres",
+        "sqlite",
+        "oracle sql",
+        "pl/sql",
+        "t-sql"
+      ],
+      "related": [
+        "dbms"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "joins",
+        "GROUP BY and HAVING",
+        "subqueries and CTEs",
+        "window functions",
+        "indexes and query plans",
+        "NULL handling"
+      ],
+      "questions": [
+        {
+          "q": "Explain the different types of JOINs.",
+          "difficulty": 1,
+          "points": [
+            "inner join returns matching rows",
+            "left join keeps all rows from the left table",
+            "right join keeps all rows from the right",
+            "full outer join keeps all rows from both"
+          ]
+        },
+        {
+          "q": "What is the difference between WHERE and HAVING?",
+          "difficulty": 1,
+          "points": [
+            "WHERE filters rows before grouping",
+            "HAVING filters groups after aggregation",
+            "HAVING can use aggregate functions",
+            "WHERE cannot use aggregates"
+          ]
+        },
+        {
+          "q": "Write a query to find the second highest salary in each department.",
+          "difficulty": 3,
+          "points": [
+            "use a window function like DENSE_RANK",
+            "partition by department and order by salary descending",
+            "filter rank equals 2",
+            "handle ties and NULLs"
+          ]
+        },
+        {
+          "q": "A query is slow. How do you diagnose and speed it up?",
+          "difficulty": 4,
+          "points": [
+            "inspect EXPLAIN or the query plan",
+            "add or fix indexes",
+            "avoid SELECT * and functions on indexed columns",
+            "rewrite subqueries, limit rows"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "SQLBolt",
+          "url": "https://sqlbolt.com/",
+          "type": "practice"
+        },
+        {
+          "title": "LeetCode – SQL 50",
+          "url": "https://leetcode.com/studyplan/top-sql-50/",
+          "type": "practice"
+        }
+      ]
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB / NoSQL",
+      "category": "Databases",
+      "aliases": [
+        "mongodb",
+        "mongo",
+        "mongoose",
+        "nosql",
+        "dynamodb",
+        "cassandra",
+        "firebase"
+      ],
+      "related": [
+        "sql",
+        "nodejs"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "document model",
+        "embedding vs referencing",
+        "indexes",
+        "aggregation pipeline",
+        "CAP theorem",
+        "sharding and replication"
+      ],
+      "questions": [
+        {
+          "q": "When would you choose MongoDB over a relational database?",
+          "difficulty": 1,
+          "points": [
+            "flexible schema for evolving data",
+            "document model fits nested data",
+            "horizontal scaling with sharding",
+            "relational is better for complex joins and strict consistency"
+          ]
+        },
+        {
+          "q": "Explain the CAP theorem.",
+          "difficulty": 3,
+          "points": [
+            "consistency, availability, partition tolerance",
+            "under a partition you choose consistency or availability",
+            "partitions are unavoidable in distributed systems",
+            "examples of CP and AP systems"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "MongoDB University",
+          "url": "https://learn.mongodb.com/",
+          "type": "course"
+        }
+      ]
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "docker",
+        "containerization",
+        "containers",
+        "docker-compose",
+        "docker compose",
+        "dockerfile"
+      ],
+      "related": [
+        "kubernetes",
+        "cicd"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "images vs containers",
+        "Dockerfile layers and caching",
+        "volumes and networking",
+        "multi-stage builds",
+        "docker compose"
+      ],
+      "questions": [
+        {
+          "q": "What is the difference between a Docker image and a container?",
+          "difficulty": 1,
+          "points": [
+            "image is a read-only template",
+            "container is a running instance of an image",
+            "containers add a writable layer",
+            "many containers can come from one image"
+          ]
+        },
+        {
+          "q": "How do containers differ from virtual machines?",
+          "difficulty": 2,
+          "points": [
+            "containers share the host kernel",
+            "VMs virtualise hardware with a full guest OS",
+            "containers are lighter and start faster",
+            "VMs provide stronger isolation"
+          ]
+        },
+        {
+          "q": "How would you make a Docker image smaller and builds faster?",
+          "difficulty": 3,
+          "points": [
+            "multi-stage builds",
+            "slim or distroless base images",
+            "order layers to maximise cache hits",
+            "use .dockerignore"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Docker – Get started",
+          "url": "https://docs.docker.com/get-started/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "kubernetes",
+        "k8s",
+        "helm",
+        "eks",
+        "gke",
+        "aks"
+      ],
+      "related": [
+        "docker"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "pods, deployments, services",
+        "control plane",
+        "scaling and HPA",
+        "config maps and secrets",
+        "rolling updates",
+        "ingress"
+      ],
+      "questions": [
+        {
+          "q": "What problem does Kubernetes solve?",
+          "difficulty": 1,
+          "points": [
+            "orchestrates containers across machines",
+            "self-healing restarts failed pods",
+            "scaling and load balancing",
+            "declarative desired state"
+          ]
+        },
+        {
+          "q": "Explain pods, deployments and services.",
+          "difficulty": 2,
+          "points": [
+            "pod is the smallest deployable unit",
+            "deployment manages replica sets and rollouts",
+            "service gives a stable network endpoint",
+            "labels and selectors connect them"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Kubernetes Basics tutorial",
+          "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud (AWS / GCP / Azure)",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "aws",
+        "amazon web services",
+        "gcp",
+        "google cloud",
+        "azure",
+        "ec2",
+        "s3",
+        "sagemaker",
+        "cloud computing",
+        "serverless"
+      ],
+      "related": [
+        "docker",
+        "kubernetes"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "IaaS, PaaS, SaaS",
+        "compute, storage and networking services",
+        "IAM and least privilege",
+        "autoscaling",
+        "serverless",
+        "cost awareness"
+      ],
+      "questions": [
+        {
+          "q": "Explain IaaS, PaaS and SaaS with examples.",
+          "difficulty": 1,
+          "points": [
+            "IaaS provides virtual machines like EC2",
+            "PaaS manages runtime like App Engine or Elastic Beanstalk",
+            "SaaS is complete software like Gmail",
+            "responsibility shifts to provider"
+          ]
+        },
+        {
+          "q": "How would you deploy a web app on AWS so it scales and stays available?",
+          "difficulty": 3,
+          "points": [
+            "load balancer across multiple availability zones",
+            "auto scaling group or containers on ECS",
+            "managed database with replicas",
+            "static assets on S3 and CDN"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "AWS Skill Builder",
+          "url": "https://skillbuilder.aws/",
+          "type": "course"
+        }
+      ]
+    },
+    {
+      "id": "git",
+      "name": "Git & GitHub",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "git",
+        "github",
+        "gitlab",
+        "bitbucket",
+        "version control"
+      ],
+      "related": [
+        "cicd"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "commits and branches",
+        "merge vs rebase",
+        "resolving conflicts",
+        "pull requests and code review",
+        "reset vs revert"
+      ],
+      "questions": [
+        {
+          "q": "What is the difference between git merge and git rebase?",
+          "difficulty": 2,
+          "points": [
+            "merge creates a merge commit preserving history",
+            "rebase replays commits onto another base",
+            "rebase gives linear history",
+            "do not rebase shared public branches"
+          ]
+        },
+        {
+          "q": "How do you undo a commit that has already been pushed?",
+          "difficulty": 2,
+          "points": [
+            "git revert creates an inverse commit",
+            "safe for shared history",
+            "reset rewrites history",
+            "avoid force-pushing shared branches"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Pro Git book",
+          "url": "https://git-scm.com/book/en/v2",
+          "type": "book"
+        },
+        {
+          "title": "Learn Git Branching",
+          "url": "https://learngitbranching.js.org/",
+          "type": "practice"
+        }
+      ]
+    },
+    {
+      "id": "cicd",
+      "name": "CI/CD",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "ci/cd",
+        "cicd",
+        "github actions",
+        "jenkins",
+        "continuous integration",
+        "continuous deployment"
+      ],
+      "related": [
+        "git",
+        "docker"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "automated testing on every push",
+        "build pipelines",
+        "deployment strategies",
+        "secrets management",
+        "rollback"
+      ],
+      "questions": [
+        {
+          "q": "What is CI/CD and what does a typical pipeline contain?",
+          "difficulty": 1,
+          "points": [
+            "continuous integration merges and tests often",
+            "continuous delivery or deployment automates releases",
+            "stages: lint, test, build, deploy",
+            "fast feedback on every commit"
+          ]
+        },
+        {
+          "q": "Compare blue-green and canary deployments.",
+          "difficulty": 3,
+          "points": [
+            "blue-green switches traffic between two environments",
+            "canary shifts a small percentage first",
+            "both reduce release risk",
+            "rollback by switching traffic back"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "GitHub Actions documentation",
+          "url": "https://docs.github.com/en/actions",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "linux",
+      "name": "Linux & Shell",
+      "category": "Cloud & DevOps",
+      "aliases": [
+        "linux",
+        "bash",
+        "shell scripting",
+        "unix",
+        "ubuntu"
+      ],
+      "related": [
+        "operating_systems"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "file permissions",
+        "processes and signals",
+        "pipes and redirection",
+        "grep, sed, awk",
+        "ssh",
+        "systemd"
+      ],
+      "questions": [
+        {
+          "q": "Explain Linux file permissions and what chmod 755 means.",
+          "difficulty": 1,
+          "points": [
+            "read, write, execute for owner, group, others",
+            "7 is rwx for owner",
+            "5 is r-x for group and others",
+            "numeric octal notation"
+          ]
+        },
+        {
+          "q": "How would you find which process is using port 8000 and stop it?",
+          "difficulty": 2,
+          "points": [
+            "use lsof -i or ss -ltnp",
+            "identify the PID",
+            "kill with SIGTERM first",
+            "SIGKILL if it does not exit"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "The Missing Semester (MIT)",
+          "url": "https://missing.csail.mit.edu/",
+          "type": "course"
+        },
+        {
+          "title": "Linux Journey",
+          "url": "https://linuxjourney.com/",
+          "type": "course"
+        }
+      ]
+    },
+    {
+      "id": "system_design",
+      "name": "System Design",
+      "category": "System Design",
+      "aliases": [
+        "system design",
+        "scalability",
+        "microservices",
+        "distributed systems",
+        "load balancing",
+        "caching",
+        "redis",
+        "kafka",
+        "message queue",
+        "high availability"
+      ],
+      "related": [
+        "cloud",
+        "dbms"
+      ],
+      "implied_by": [],
+      "concepts": [
+        "requirements and estimates",
+        "horizontal vs vertical scaling",
+        "load balancers",
+        "caching strategies",
+        "database replication and sharding",
+        "message queues",
+        "consistency trade-offs",
+        "rate limiting"
+      ],
+      "questions": [
+        {
+          "q": "What is the difference between horizontal and vertical scaling?",
+          "difficulty": 1,
+          "points": [
+            "vertical adds more power to one machine",
+            "horizontal adds more machines",
+            "horizontal needs load balancing and stateless services",
+            "vertical has hardware limits"
+          ]
+        },
+        {
+          "q": "Design a URL shortener. Walk through the main components.",
+          "difficulty": 3,
+          "points": [
+            "API for create and redirect",
+            "ID generation with base62 encoding",
+            "key-value store and cache for hot links",
+            "handle collisions, scale reads, analytics"
+          ]
+        },
+        {
+          "q": "How would you use caching in a read-heavy system, and what can go wrong?",
+          "difficulty": 3,
+          "points": [
+            "cache-aside with Redis",
+            "TTL and eviction policies like LRU",
+            "cache invalidation and stale data",
+            "thundering herd and cache stampede"
+          ]
+        },
+        {
+          "q": "Design a rate limiter for a public API.",
+          "difficulty": 4,
+          "points": [
+            "token bucket or sliding window algorithms",
+            "store counters in Redis",
+            "per-user or per-IP keys",
+            "return 429 with retry-after headers"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "System Design Primer",
+          "url": "https://github.com/donnemartin/system-design-primer",
+          "type": "docs"
+        },
+        {
+          "title": "Designing Data-Intensive Applications",
+          "url": "https://dataintensive.net/",
+          "type": "book"
+        }
+      ]
+    },
+    {
+      "id": "behavioral",
+      "name": "Communication & Teamwork",
+      "category": "Behavioral",
+      "aliases": [
+        "communication",
+        "teamwork",
+        "leadership",
+        "collaboration",
+        "stakeholder management",
+        "team player",
+        "ownership"
+      ],
+      "related": [],
+      "implied_by": [],
+      "concepts": [
+        "STAR method (Situation, Task, Action, Result)",
+        "ownership",
+        "handling conflict",
+        "learning from failure",
+        "prioritisation under deadlines",
+        "quantified impact"
+      ],
+      "questions": [
+        {
+          "q": "Tell me about yourself and why you are interested in this role.",
+          "difficulty": 1,
+          "points": [
+            "brief background and education",
+            "most relevant project or experience",
+            "skills that match the role",
+            "clear motivation for this company and role"
+          ]
+        },
+        {
+          "q": "Describe a time you faced a conflict in a team project. How did you handle it?",
+          "difficulty": 2,
+          "points": [
+            "situation and task clearly described",
+            "actions you personally took",
+            "listened and found common ground",
+            "result and what you learned"
+          ]
+        },
+        {
+          "q": "Tell me about a project that failed or did not go as planned.",
+          "difficulty": 3,
+          "points": [
+            "honest description of what went wrong",
+            "your ownership of the mistake",
+            "specific actions to recover",
+            "lesson applied later"
+          ]
+        },
+        {
+          "q": "Describe a time you had to learn a new technology quickly to deliver something.",
+          "difficulty": 2,
+          "points": [
+            "context and deadline",
+            "how you learned efficiently",
+            "what you built",
+            "measurable result"
+          ]
+        }
+      ],
+      "resources": [
+        {
+          "title": "Tech Interview Handbook – Behavioral",
+          "url": "https://www.techinterviewhandbook.org/behavioral-interview/",
+          "type": "article"
+        }
+      ]
+    }
+  ]
+}

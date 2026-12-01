@@ -1,0 +1,41 @@
+# --- Secrets: never commit real keys --------------------------------------
+.env
+.env.*
+!.env.example
+
+# --- Python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# --- App runtime data (vector index, sessions that contain resume text) -----
+backend/data/chroma/
+backend/data/sessions/
+backend/data/runtime/
+
+# --- Node / frontend build --------------------------------------------------
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Editors and operating systems ------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Logs --------------------------------------------------------------------
+*.log

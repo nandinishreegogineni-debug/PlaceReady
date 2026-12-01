@@ -1,0 +1,20 @@
+Job Title: Data Analyst (Graduate Program)
+Company: Meridian Retail
+Location: Gurugram | 0-1 years
+
+Responsibilities
+- Analyse sales and customer data to find growth opportunities
+- Build and maintain dashboards in Power BI for category managers
+- Design and read A/B tests for pricing and promotions
+- Present findings to non-technical stakeholders
+
+Requirements
+- Excellent SQL (joins, window functions, CTEs)
+- Python with Pandas and NumPy for data analysis
+- Statistics: hypothesis testing, confidence intervals, A/B testing
+- Data visualization with Power BI or Tableau
+- Strong communication and stakeholder management
+
+Preferred
+- Experience with machine learning for forecasting or segmentation
+- Familiarity with cloud data warehouses on AWS or GCP

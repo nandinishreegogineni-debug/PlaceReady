@@ -1,0 +1,220 @@
+@import "tailwindcss";
+@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource/kalam/400.css";
+@import "@fontsource/kalam/700.css";
+
+/*
+  PlaceReady design tokens
+  The product is an answer sheet that gets marked: cool paper, blue-black ink,
+  ruled lines, and one loud thing, the examiner's red pen.
+*/
+@theme {
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Kalam", "Segoe Print", cursive;
+
+  --color-paper: #f3f5f9;
+  --color-sheet: #ffffff;
+  --color-ink: #18214a;
+  --color-ink-soft: #485174;
+  --color-ink-faint: #7a82a1;
+  --color-rule: #dce2ee;
+  --color-rule-strong: #c3cbdc;
+  --color-blue: #2843b8;
+  --color-blue-deep: #1d3190;
+  --color-blue-wash: #e9edfa;
+  --color-pen: #c2362f;
+  --color-pen-wash: #fbeceb;
+  --color-good: #2e7d4f;
+  --color-good-wash: #e7f3ec;
+  --color-warn: #b8860b;
+  --color-warn-wash: #fbf3df;
+
+  --radius-sheet: 10px;
+  --shadow-sheet: 0 1px 0 #dce2ee, 0 12px 32px -24px rgb(24 33 74 / 0.35);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: #c9d3f5;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  .sheet {
+    background: var(--color-sheet);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-sheet);
+    box-shadow: var(--shadow-sheet);
+  }
+
+  /* Ruled answer paper with a red margin line. Line height = rule spacing. */
+  .ruled {
+    --rule-gap: 32px;
+    line-height: var(--rule-gap);
+    background-color: var(--color-sheet);
+    background-image:
+      linear-gradient(to right, transparent 55px, var(--color-pen) 55px, var(--color-pen) 56px, transparent 56px),
+      repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--rule-gap) - 1px), var(--color-rule) calc(var(--rule-gap) - 1px), var(--color-rule) var(--rule-gap));
+    background-attachment: local;
+    background-position: 0 6px;
+    padding: 6px 20px 6px 72px;
+  }
+  .ruled-margin {
+    background-image: linear-gradient(to right, transparent 55px, var(--color-pen) 55px, var(--color-pen) 56px, transparent 56px);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.7rem 1.15rem;
+    transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: white;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-blue-deep);
+  }
+  .btn-primary:disabled {
+    background: var(--color-ink-faint);
+  }
+  .btn-quiet {
+    background: transparent;
+    color: var(--color-ink);
+    border: 1px solid var(--color-rule-strong);
+  }
+  .btn-quiet:hover:not(:disabled) {
+    border-color: var(--color-ink);
+  }
+  .link {
+    color: var(--color-blue);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    color: var(--color-blue-deep);
+  }
+
+  .seg {
+    display: inline-flex;
+    border: 1px solid var(--color-rule-strong);
+    border-radius: 8px;
+    padding: 3px;
+    background: var(--color-sheet);
+    gap: 2px;
+  }
+  .seg button {
+    padding: 0.35rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-ink-soft);
+  }
+  .seg button[aria-pressed="true"] {
+    background: var(--color-ink);
+    color: white;
+  }
+  .seg button:hover[aria-pressed="false"] {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .hand {
+    font-family: var(--font-hand);
+    color: var(--color-pen);
+  }
+}
+
+/* The examiner's circle draws itself once, when a mark is awarded. */
+@keyframes draw-circle {
+  from {
+    stroke-dashoffset: var(--len);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px) rotate(-1.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.draw {
+  stroke-dasharray: var(--len);
+  animation: draw-circle 700ms cubic-bezier(0.6, 0.05, 0.3, 1) both;
+}
+.ink-in {
+  animation: ink-in 380ms ease-out 450ms both;
+}
+.pulse {
+  animation: pulse-dot 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw,
+  .ink-in,
+  .pulse {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: white;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .sheet {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+  details > *:not(summary) {
+    display: block !important;
+  }
+}
